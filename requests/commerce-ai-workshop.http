@@ -1,0 +1,141 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+<> 2026-11-25T153151.200.json
+
+###
+
+
+# curl -X POST http://localhost:8080/api/assistant/ask
+#  -H "Content-Type: application/json"
+#  -d '{"question":"Explain what SAP Commerce Cloud is in three bullet points."}'
+POST http://localhost:8080/api/assistant/ask
+Content-Type: application/json
+
+{
+  "question": "Explain what SAP Commerce Cloud is in three bullet points."
+}
+
+###
+
+
+# curl -X POST http://localhost:8080/api/assistant/ask
+#  -H "Content-Type: application/json"
+#  -d '{"question":"Explain the difference between B2B and B2C commerce."}'
+POST http://localhost:8080/api/assistant/ask
+Content-Type: application/json
+
+{
+  "question": "Explain the difference between B2B and B2C commerce."
+}
+
+<> 2026-11-25T153652.200.json
+
+###
+
+
+# curl -X POST http://localhost:8080/api/assistant/ask
+#  -H "Content-Type: application/json"
+#  -d '{"question":"Describe a typical SAP Commerce Cloud integration architecture."}'
+POST http://localhost:8080/api/assistant/ask
+Content-Type: application/json
+
+{
+  "question":"Describe a typical SAP Commerce Cloud integration architecture."
+}
+
+<> 2026-11-25T154239.200.json
+
+###
+
+
+# curl -X POST http://localhost:8080/api/assistant/ask
+#  -H "Content-Type: application/json"
+#  -d '{"question":"How should I improve my commerce platform?"}'
+POST http://localhost:8080/api/assistant/ask
+Content-Type: application/json
+
+{
+  "question":"How should I improve my commerce platform?"
+}
+
+<> 2026-11-25T154636.200.json
+
+###
+
+
+# curl -X POST http://localhost:8080/api/assistant/intent
+#  -H "Content-Type: application/json"
+#  -d '{"question":"Compare laptops under CAD 2000 with 32GB RAM"}'
+POST http://localhost:8080/api/assistant/intent
+Content-Type: application/json
+
+{
+  "question": "Compare laptops under CAD 2000 with 32GB RAM"
+}
+
+<> 2026-12-01T135907.200.json
+
+###
+
+
+# curl -X POST http://localhost:8080/api/assistant/intent
+#  -H "Content-Type: application/json"
+#  -d '{"question":"What is the difference between a laptop and a desktop computer?"}'
+POST http://localhost:8080/api/assistant/intent
+Content-Type: application/json
+
+{
+  "question": "What is the difference between a laptop and a desktop computer?"
+}
+
+<> 2026-12-01T140634.200.json
+
+###
+
+
+# curl -X POST http://localhost:8080/api/assistant/intent
+#  -H "Content-Type: application/json"
+#  -d '{"question":"I need a good computer"}'
+POST http://localhost:8080/api/assistant/intent
+Content-Type: application/json
+
+{
+  "question": "I need a good computer"
+}
+
+<> 2026-12-01T140811.200.json
+
+###
+
+
+# curl -X POST http://localhost:8080/api/assistant/intent
+#  -H "Content-Type: application/json"
+#  -d '{"question":"Find laptops below CAD 2000"}'
+POST http://localhost:8080/api/assistant/intent
+Content-Type: application/json
+
+{
+  "question": "Find laptops below CAD 2000"
+}
+
+<> 2026-12-01T144527.200.json
+<> 2026-12-01T144026.200.json
+
+###
+
+
+# curl -X POST http://localhost:8080/api/assistant/intent
+#  -H "Content-Type: application/json"
+#  -d '{"question":"Find laptops up to CAD 2000"}'
+POST http://localhost:8080/api/assistant/intent
+Content-Type: application/json
+
+{
+  "question": "Find laptops up to CAD 2000"
+}
+
+<> 2026-12-01T144644.200.json
+
+###

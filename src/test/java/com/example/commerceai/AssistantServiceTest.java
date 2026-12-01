@@ -52,13 +52,13 @@ class AssistantServiceTest {
     }
 
     @Test
-    void intentShouldMapStructuredResponseToProductIntent() {
+    void intentShouldMapProductSearchResponse() {
 
         mockServer.expect(requestTo("/v1/responses"))
                 .andExpect(method(org.springframework.http.HttpMethod.POST))
                 .andRespond(withSuccess("""
                     {
-                      "output_text": "{\\"intent\\":\\"product_search\\",\\"category\\":\\"laptop\\",\\"budget\\":1500,\\"mustHave\\":[\\"16GB RAM\\"],\\"clarifyingQuestion\\":null}"
+                      "output_text": "{\\"intent\\":\\"product_search\\",\\"category\\":\\"laptops\\",\\"budget\\":1500,\\"budgetOperator\\":\\"LESS_THAN\\",\\"mustHave\\":[\\"16GB RAM\\"],\\"clarifyingQuestion\\":null}"
                     }
                     """, MediaType.APPLICATION_JSON));
 
@@ -67,17 +67,48 @@ class AssistantServiceTest {
         );
 
         assertEquals("product_search", result.intent());
-        assertEquals("laptop", result.category());
+        assertEquals("laptops", result.category());
         assertEquals(
                 new java.math.BigDecimal("1500"),
                 result.budget()
         );
+        assertEquals("LESS_THAN", result.budgetOperator());
         assertTrue(result.mustHave().contains("16GB RAM"));
         assertNull(result.clarifyingQuestion());
 
         mockServer.verify();
     }
 
+    @Test
+    void intentShouldMapProductComparisonResponse() {
+        // Mock product_comparison JSON response
+        mockServer.expect(requestTo("/v1/responses"))
+                .andExpect(method(org.springframework.http.HttpMethod.POST))
+                .andRespond(withSuccess("""
+                    {
+                       "output_text": "{\\"intent\\":\\"product_comparison\\",\\"category\\":\\"laptops\\",\\"budget\\":2000,\\"budgetOperator\\":\\"LESS_THAN\\",\\"mustHave\\":[\\"32GB RAM\\"],\\"clarifyingQuestion\\":null}"
+                    }
+                    """, MediaType.APPLICATION_JSON));
+
+        // Call service.intent()
+        ProductIntent result = service.intent(
+                "What is the difference between a laptop and a desktop computer?"
+        );
+
+        // Assert intent, category, budget,
+        // budgetOperator and mustHave
+        assertEquals("product_comparison", result.intent());
+        assertEquals("laptops", result.category());
+        assertEquals(
+                new java.math.BigDecimal("2000"),
+                result.budget()
+        );
+        assertEquals("LESS_THAN", result.budgetOperator());
+        assertTrue(result.mustHave().contains("32GB RAM"));
+        assertNull(result.clarifyingQuestion());
+
+        mockServer.verify();
+    }
 
     @Test
     void commerceShouldExecuteProductSearchAndReturnFinalAnswer() {

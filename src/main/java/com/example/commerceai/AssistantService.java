@@ -25,14 +25,37 @@ class AssistantService {
         "intent",Map.of("type","string","enum",List.of("product_search","product_comparison","general_question")),
         "category",Map.of("type",List.of("string","null")),
         "budget",Map.of("type",List.of("number","null")),
+        "budgetOperator", Map.of(
+                "type", List.of("string", "null"),
+                "enum", Arrays.asList(
+                        "LESS_THAN",
+                        "LESS_THAN_OR_EQUAL",
+                        null
+                )
+        ),
         "mustHave",Map.of("type","array","items",Map.of("type","string")),
         "clarifyingQuestion",Map.of("type",List.of("string","null"))),
-      "required",List.of("intent","category","budget","mustHave","clarifyingQuestion"),
+        "required", List.of(
+                "intent",
+                "category",
+                "budget",
+                "budgetOperator",
+                "mustHave",
+                "clarifyingQuestion"),
       "additionalProperties",false);
     Map<String,Object> format=Map.of("type","json_schema","name","product_intent","strict",true,"schema",schema);
     Map<String,Object> req=new LinkedHashMap<>();
-    req.put("model",model); req.put("instructions",RULES+" Extract shopping intent. Never invent missing values.");
-    req.put("input",question); req.put("text",Map.of("format",format)); req.put("max_output_tokens",400);
+    req.put("model",model);
+    req.put("instructions",
+            RULES +
+                    " Extract shopping intent. Never invent missing values." +
+                    " Extract budgetOperator as LESS_THAN when the user says under or below." +
+                    " Use LESS_THAN_OR_EQUAL when the user says up to or at most." +
+                    " Use null when no budget is specified." +
+                    " Keep mustHave limited to product characteristics, not price constraints."
+    );
+    req.put("input",question);
+    req.put("text",Map.of("format",format)); req.put("max_output_tokens",400);
     try { return json.readValue(text(call(req)),ProductIntent.class); }
     catch(Exception e) { throw new IllegalStateException("Could not parse structured response.",e); }
   }
